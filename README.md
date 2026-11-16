@@ -1,0 +1,127 @@
+# Port Inspector
+
+*UDP device discovery and TCP port inspection for the local network, written in C.*
+
+Port Inspector answers two questions about the network you are on: **what devices are here**, and **which TCP services does each one expose**. It finds devices the way they announce themselves (UDP multicast), identifies them, then checks their well-known TCP ports.
+
+```
+$ port-inspector
+Network: 10.89.40.0/24 via eth0 (this host 10.89.40.14)
+
+SSDP        : 2 device(s) answered
+mDNS        : 3 device(s) answered
+WS-Discovery: 2 device(s) answered
+
+[1] 10.89.40.9
+    Device    : Router
+    Name      : router
+    Product   : Lab Networks LR-1000
+    Found by  : SSDP (UDP)
+    TCP open  : 53/dns 80/http 443/https 49152/upnp
+    TCP other : 24 closed (RST), 0 filtered (no reply)
+...
+[5] 10.89.40.13
+    Device    : IP camera
+    WSD types : dn:NetworkVideoTransmitter
+    Found by  : WS-Discovery (UDP)
+    TCP open  : 80/http 554/rtsp
+    TCP other : 24 closed (RST), 2 filtered (no reply)
+
+Discovered 5 devices
+```
+
+## How it uses UDP and TCP
+
+| Step | Protocol | What happens |
+| --- | --- | --- |
+| 1. Local network | - | `getifaddrs()` and the default route give the interface, address and subnet. |
+| 2. Discovery | **UDP** multicast | One datagram asks a whole group at once; each device answers with a unicast datagram. No connection, no acknowledgement: the probe is sent twice because a lost datagram is never resent, and the duplicate answers show that UDP does not de-duplicate either. |
+| | SSDP | HTTP-formatted `M-SEARCH` to `239.255.255.250:1900`; replies carry `LOCATION` (description URL) and `SERVER`. Used by routers, NAS, TVs. |
+| | mDNS / DNS-SD | Binary DNS query to `224.0.0.251:5353` for PTR records; replies carry PTR (service types), SRV (host and port) and A (address) records. Used by computers, printers, Apple and Google devices. |
+| | WS-Discovery | SOAP `Probe` to `239.255.255.250:3702`; `ProbeMatches` carry device `Types` and `XAddrs`. Used by printers, Windows PCs, ONVIF cameras. |
+| 3. Identification | **TCP** (HTTP) | For SSDP devices, a TCP connection to `LOCATION` and an HTTP GET of the UPnP description: friendly name, manufacturer, model, device type. TCP delivers it as an ordered, reliable byte stream ending with FIN. |
+| 4. Port check | **TCP** | A non-blocking `connect()` to 28 well-known ports at once, collected with `poll()`. The handshake tells the state: SYN-ACK = **open**, RST = **closed**, no reply before the timeout = **filtered**. |
+| 5. Report | - | Device type (from all announcements), product, hostname, services and port states. |
+
+Only devices that announced themselves are scanned; Port Inspector does not sweep the subnet.
+
+## Build and run
+
+```sh
+make
+./port-inspector              # scan the network of the default route
+./port-inspector --explain    # narrate every datagram and connection
+./port-inspector -ee          # also list each closed port
+./port-inspector -i wlan0 -d 3000 -t 1000
+```
+
+| Option | Meaning |
+| --- | --- |
+| `-i, --interface IF` | interface to use (default: the one holding the default route) |
+| `-d, --discovery MS` | how long to collect UDP replies per protocol (default 2000) |
+| `-t, --timeout MS` | TCP connect and HTTP timeout per device (default 800) |
+| `-e, --explain` | explain mode; repeat for closed ports |
+
+Requires Linux and a C11 compiler. No root privileges and no libraries beyond libc.
+
+### `--explain`
+
+```
+== SSDP ==
+  UDP> | SSDP M-SEARCH ssdp:all: 94-byte datagram from port 51175 to multicast 239.255.255.250:1900 (copy 1/2)
+  UDP  | no connection and no acknowledgement: every listener in the group gets the datagram, ...
+  UDP< | SSDP: 209-byte unicast reply from 10.89.40.9:1900
+  SSDP | ST=upnp:rootdevice LOCATION=http://10.89.40.9:49152/description.xml
+...
+== TCP 10.89.40.9 ==
+  TCP  | connected to 10.89.40.9:49152 (SYN, SYN-ACK, ACK) to read the UPnP description
+  TCP> | HTTP GET /description.xml (104 bytes, delivered in order and retransmitted if lost)
+  TCP< | 339 bytes of byte stream until the server closed the connection (FIN)
+  UPnP | router / Lab Networks LR-1000 (urn:schemas-upnp-org:device:InternetGatewayDevice:1)
+  TCP> | 10.89.40.9: sending a SYN to 28 ports at once (non-blocking connect)
+  TCP  | 10.89.40.9:53    dns        SYN -> SYN-ACK, handshake completed: open
+...
+  TCP  | 10.89.40.13:23    telnet     SYN -> no reply: filtered (dropped by a firewall)
+```
+
+## Lab (podman)
+
+`lab/` runs a reproducible demo network: a podman bridge network with five fake devices, built from `lab/responder.c`, which answers SSDP (and serves a UPnP description), mDNS and WS-Discovery and listens on chosen TCP ports.
+
+| Device | Announces | Open TCP ports |
+| --- | --- | --- |
+| router | SSDP InternetGatewayDevice | 53, 80, 443, 49152 |
+| printer | mDNS `_ipp._tcp`, WS-Discovery PrintDeviceType | 80, 443, 631, 9100 |
+| nas | SSDP MediaServer, mDNS `_smb._tcp` `_http._tcp` | 22, 80, 445, 5000, 49152 |
+| desktop | mDNS `_workstation._tcp` `_ssh._tcp` | 22, 3389 |
+| camera | WS-Discovery NetworkVideoTransmitter | 80, 554; nftables drops 23 and 8080 (filtered) |
+
+```sh
+lab/run.sh              # build, start the devices, scan with --explain
+lab/run.sh scan         # scan again (arguments are passed on)
+lab/run.sh down         # remove the devices and the network
+```
+
+Rootless podman needs `pasta` (package `passt`) for container networking.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `src/main.c` | options, the five steps, report |
+| `src/netinfo.c` | interface, address, subnet, default route |
+| `src/udp.c` | multicast socket, probe sending, reply collection |
+| `src/ssdp.c`, `src/mdns.c`, `src/wsd.c` | the three UDP discovery protocols (`src/discovery.h`) |
+| `src/upnp.c` | UPnP description over TCP/HTTP |
+| `src/portscan.c` | TCP connect scan and port states |
+| `src/device.c` | device list and device type guess |
+| `src/trace.c` | `--explain` output |
+| `lab/` | fake device and podman demo network |
+
+## Use responsibly
+
+Scan only networks you own or are allowed to test. Port Inspector only contacts devices that answered its discovery, on a fixed list of 28 ports.
+
+## Development
+
+Built with an agentic AI coding assistant as development partner, for the Computer Networks course (Assignment 4).
