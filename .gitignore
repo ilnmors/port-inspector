@@ -1,3 +1,8 @@
 /build/
+/bin/
 /port-inspector
 /responder
+/*.zip
+/docs/report.pdf
+/docs/report-ko.*
+/draft.md
