@@ -107,6 +107,45 @@ fail:
     return NULL;
 }
 
+/* Replace the XML entities (&quot; &amp; &lt; &gt; &apos; and ASCII &#NN; / &#xNN;) in place. */
+static void xml_unescape(char *s)
+{
+    static const struct {
+        const char *name;
+        char c;
+    } ent[] = { { "&quot;", '"' }, { "&amp;", '&' }, { "&lt;", '<' }, { "&gt;", '>' }, { "&apos;", '\'' } };
+    char *r = s, *w = s;
+
+    while (*r) {
+        size_t i, n = 0;
+
+        if (*r == '&') {
+            for (i = 0; i < sizeof(ent) / sizeof(ent[0]); i++) {
+                n = strlen(ent[i].name);
+                if (strncmp(r, ent[i].name, n) == 0) {
+                    *w++ = ent[i].c;
+                    r += n;
+                    break;
+                }
+            }
+            if (i < sizeof(ent) / sizeof(ent[0]))
+                continue;
+            if (r[1] == '#') {
+                char *end;
+                long v = (r[2] == 'x' || r[2] == 'X') ? strtol(r + 3, &end, 16) : strtol(r + 2, &end, 10);
+
+                if (*end == ';' && v > 0 && v < 128) {
+                    *w++ = (char)v;
+                    r = end + 1;
+                    continue;
+                }
+            }
+        }
+        *w++ = *r++;
+    }
+    *w = '\0';
+}
+
 /* Copy the text of the first <tag>...</tag> (UPnP descriptions use no prefixes). */
 static void xml_text(const char *xml, const char *tag, char *out, size_t len)
 {
@@ -128,6 +167,7 @@ static void xml_text(const char *xml, const char *tag, char *out, size_t len)
         n = len - 1;
     memcpy(out, start, n);
     out[n] = '\0';
+    xml_unescape(out);
 }
 
 int upnp_describe(struct device *dev, int timeout_ms)
