@@ -7,6 +7,7 @@
 #define MAX_PORTS 64
 #define TEXT_LEN 128
 #define URL_LEN 256
+#define TYPES_LEN 512
 
 enum port_state { PORT_OPEN, PORT_CLOSED, PORT_FILTERED };
 
@@ -18,6 +19,7 @@ struct device {
     /* SSDP / UPnP */
     char location[URL_LEN];      /* LOCATION: UPnP description URL */
     char server[TEXT_LEN];       /* SERVER header */
+    char ssdp_types[TYPES_LEN];  /* ST of every reply: "upnp:rootdevice urn:...:device:MediaRenderer:1 ..." */
     char device_type[TEXT_LEN];  /* UPnP deviceType URN */
     char friendly_name[TEXT_LEN];
     char manufacturer[TEXT_LEN];

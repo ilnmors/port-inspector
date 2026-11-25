@@ -61,6 +61,10 @@ int ssdp_discover(const struct netinfo *net, struct device_list *devices, int ti
 
         if (!dev)
             break;
+        /* Every reply names one device or service type: keep them all, they tell what the device is. */
+        header_value(buf, "ST", st, sizeof(st));
+        if (strncmp(st, "uuid:", 5) != 0)
+            text_add_word(dev->ssdp_types, sizeof(dev->ssdp_types), st);
         if (!device_mark(dev, "SSDP")) {
             trace("SSDP", "again from this device (another service, or the copy of our probe): UDP does not de-duplicate");
             continue;
@@ -71,7 +75,6 @@ int ssdp_discover(const struct netinfo *net, struct device_list *devices, int ti
             header_value(buf, "LOCATION", dev->location, sizeof(dev->location));
         if (!dev->server[0])
             header_value(buf, "SERVER", dev->server, sizeof(dev->server));
-        header_value(buf, "ST", st, sizeof(st));
         trace("SSDP", "ST=%s LOCATION=%s", st, dev->location);
     }
     close(sock);

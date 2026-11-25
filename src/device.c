@@ -47,7 +47,11 @@ int device_mark(struct device *dev, const char *protocol)
 
 const char *device_category(const struct device *dev)
 {
-    /* Ordered: the first hint found in any announcement decides. */
+    /*
+     * Ordered: the first hint found in any announcement decides, so the specific hints come first.
+     * TVs, Chromecasts and Windows PCs all announce a UPnP MediaRenderer, and Macs announce AirPlay:
+     * their own hints (DIAL receiver, vendor TV types, SERVER header, host name) are checked before those.
+     */
     static const struct {
         const char *needle, *category;
     } map[] = {
@@ -57,17 +61,33 @@ const char *device_category(const struct device *dev)
         { "_ipp._tcp", "Printer" },
         { "_printer._tcp", "Printer" },
         { "NetworkVideoTransmitter", "IP camera" },
+        { "urn:lge:device:tv", "Smart TV" },            /* LG webOS */
+        { "webOS", "Smart TV" },
+        { "device:dialreceiver", "Smart TV" },          /* Samsung TVs and displays */
+        { "Chromecast", "Streaming device" },           /* SERVER: ... Chromecast/1.6 */
+        { "_googlecast._tcp", "Streaming device" },
+        { "dial-multiscreen-org:device:dial:", "Streaming device" },
+        { "Microsoft-Windows", "Computer" },           /* SERVER of a Windows PC */
+        { "Computer", "Computer" },
+        { "_workstation._tcp", "Computer" },
+        { "_rfb._tcp", "Computer" },                   /* screen sharing */
+        { "_ssh._tcp", "Computer" },
+        { "MacBook", "Computer" },
+        { "iMac", "Computer" },
+        { "MacStudio", "Computer" },
+        { "Mac-mini", "Computer" },
         { "MediaRenderer", "Media player" },
         { "_airplay._tcp", "Media player" },
-        { "_googlecast._tcp", "Media player" },
+        { "_raop._tcp", "Media player" },               /* AirPlay speaker */
         { "MediaServer", "Media server" },
         { "_smb._tcp", "File server" },
         { "_afpovertcp._tcp", "File server" },
-        { "Computer", "Computer" },
-        { "_workstation._tcp", "Computer" },
-        { "_ssh._tcp", "Computer" },
+        { "_homekit._tcp", "Smart home device" },
+        { "_hap._tcp", "Smart home device" },
+        { "_companion-link._tcp", "Apple device" },     /* iPhone, iPad, Mac, Apple TV */
     };
-    const char *fields[] = { dev->device_type, dev->wsd_types, dev->services };
+    const char *fields[] = { dev->device_type, dev->ssdp_types, dev->wsd_types, dev->services, dev->server,
+                             dev->hostname };
 
     for (size_t i = 0; i < sizeof(map) / sizeof(map[0]); i++)
         for (size_t f = 0; f < sizeof(fields) / sizeof(fields[0]); f++)
