@@ -1,0 +1,334 @@
+Network: 172.30.232.0/21 via wlP4p1s0 (this host 172.30.235.203)
+
+SSDP        : 25 device(s) answered
+mDNS        : 24 device(s) answered
+WS-Discovery: 1 device(s) answered
+
+[1] 172.30.232.168
+    Device    : Smart TV
+    Name      : 43" Business TV BEFX-H
+    Product   : Samsung LH43BEFHLGFXKR
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[2] 172.30.233.59
+    Device    : Apple device
+    Services  : _companion-link._tcp
+    Found by  : mDNS (UDP)
+    TCP open  : 49152/upnp
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[3] 172.30.233.105
+    Device    : Apple device
+    Services  : _companion-link._tcp
+    Found by  : mDNS (UDP)
+    TCP open  : 49152/upnp
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[4] 172.30.233.117
+    Device    : Smart TV
+    Name      : [LG] webOS TV UA7700PUB
+    Product   : LG 55UA7700PUB.CUSGBH
+    Services  : _ghp._tcp
+    Found by  : SSDP mDNS (UDP)
+    TCP open  : 515/lpd
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[5] 172.30.233.129
+    Device    : Apple device
+    Services  : _asquic._udp _companion-link._tcp
+    Found by  : mDNS (UDP)
+    TCP open  : none
+    TCP other : 28 closed (RST), 0 filtered (no reply)
+
+[6] 172.30.233.178
+    Device    : Smart TV
+    Name      : Display 1
+    Product   : Samsung QM50B
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[7] 172.30.233.214
+    Device    : Smart TV
+    Name      : [LG] webOS TV UQ931C0NA
+    Product   : LG Electronics LG Smart TV
+    Found by  : SSDP (UDP)
+    TCP open  : 7000/airplay
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[8] 172.30.234.14
+    Device    : Smart TV
+    Name      : Samsung QMC Series
+    Product   : Samsung QM32C
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[9] 172.30.234.125
+    Device    : Smart TV
+    Server    : Samsung-Linux/4.1, UPnP/1.0, Samsung_UPnP_SDK/1.0
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[10] 172.30.234.171
+    Device    : Smart TV
+    Name      : Samsung QMC Series
+    Product   : Samsung QM32C
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[11] 172.30.234.175
+    Device    : Smart TV
+    Name      : Samsung QBC Series
+    Product   : Samsung Electronics QB75C
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[12] 172.30.234.194
+    Device    : Smart TV
+    Name      : [LG] webOS TV UQ931C0NA
+    Hostname  : LGwebOSTV-4.local
+    Product   : LG Electronics 86UQ931C0NA
+    Services  : _airplay._tcp
+    Found by  : SSDP mDNS (UDP)
+    TCP open  : 7000/airplay
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[13] 172.30.234.225
+    Device    : Smart TV
+    Name      : Samsung QMC Series
+    Product   : Samsung QM32C
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[14] 172.30.234.248
+    Device    : Streaming device
+    Server    : Linux/4.19.116+, UPnP/1.0, Chromecast/1.6.18
+    Services  : _androidtvremote2._tcp
+    Found by  : SSDP mDNS (UDP)
+    TCP open  : 8443/https-alt 8008/chromecast
+    TCP other : 26 closed (RST), 0 filtered (no reply)
+
+[15] 172.30.235.9
+    Device    : Apple device
+    Services  : _companion-link._tcp
+    Found by  : mDNS (UDP)
+    TCP open  : 49152/upnp
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[16] 172.30.235.64
+    Device    : Unknown
+    Services  : _FC9F5ED42C8A._tcp
+    Found by  : mDNS (UDP)
+    TCP open  : none
+    TCP other : 28 closed (RST), 0 filtered (no reply)
+
+[17] 172.30.235.166
+    Device    : Unknown
+    Services  : _asquic._udp
+    Found by  : mDNS (UDP)
+    TCP open  : 49152/upnp
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[18] 172.30.236.10
+    Device    : Apple device
+    Services  : _companion-link._tcp
+    Found by  : mDNS (UDP)
+    TCP open  : none
+    TCP other : 28 closed (RST), 0 filtered (no reply)
+
+[19] 172.30.236.47
+    Device    : Streaming device
+    Server    : Linux/5.15.170-android14-11-gf4a1f03072af, UPnP/1.0, Chromecast/1.6.18
+    Services  : _googlecast._tcp
+    Found by  : SSDP mDNS (UDP)
+    TCP open  : 8008/chromecast 8443/https-alt
+    TCP other : 26 closed (RST), 0 filtered (no reply)
+
+[20] 172.30.236.65
+    Device    : Smart TV
+    Name      : [LG] webOS TV UQ931C0NA
+    Hostname  : LGwebOSTV-6.local
+    Product   : LG 65UQ931C0NA
+    Services  : _airplay._tcp
+    Found by  : SSDP mDNS (UDP)
+    TCP open  : 7000/airplay
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[21] 172.30.236.126
+    Device    : Computer
+    Hostname  : *************-MacStudio.local
+    Services  : _airplay._tcp _raop._tcp _asquic._udp
+    Found by  : mDNS (UDP)
+    TCP open  : none
+    TCP other : 0 closed (RST), 28 filtered (no reply)
+
+[22] 172.30.236.154
+    Device    : Smart TV
+    Server    : Samsung-Linux/4.1, UPnP/1.0, Samsung_UPnP_SDK/1.0
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[23] 172.30.236.171
+    Device    : Smart TV
+    Name      : Samsung QMC Series
+    Product   : Samsung QM32C
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[24] 172.30.236.189
+    Device    : Apple device
+    Services  : _companion-link._tcp
+    Found by  : mDNS (UDP)
+    TCP open  : 49152/upnp
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[25] 172.30.236.221
+    Device    : Smart TV
+    Name      : 43" FHD
+    Hostname  : localhost.local
+    Product   : Samsung KU43F6050FFXKR
+    Services  : _airplay._tcp
+    Found by  : SSDP mDNS (UDP)
+    TCP open  : 8080/http-alt 7000/airplay
+    TCP other : 26 closed (RST), 0 filtered (no reply)
+
+[26] 172.30.236.249
+    Device    : Smart TV
+    Server    : Samsung-Linux/4.1, UPnP/1.0, Samsung_UPnP_SDK/1.0
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[27] 172.30.237.2
+    Device    : Smart TV
+    Name      : Samsung QMC Series
+    Product   : Samsung Electronics QM32C
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[28] 172.30.237.12
+    Device    : Smart TV
+    Server    : Samsung-Linux/4.1, UPnP/1.0, Samsung_UPnP_SDK/1.0
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[29] 172.30.237.23
+    Device    : Smart home device
+    Services  : _homekit._tcp
+    Found by  : mDNS (UDP)
+    TCP open  : none
+    TCP other : 25 closed (RST), 3 filtered (no reply)
+
+[30] 172.30.237.91
+    Device    : Smart TV
+    Name      : [LG] webOS TV LQ635BGNA
+    Hostname  : LGwebOSTV-3.local
+    Product   : LG Electronics 32LQ635BGNA
+    Services  : _airplay._tcp
+    Found by  : SSDP mDNS (UDP)
+    TCP open  : 7000/airplay
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[31] 172.30.237.232
+    Device    : Apple device
+    Services  : _companion-link._tcp
+    Found by  : mDNS (UDP)
+    TCP open  : none
+    TCP other : 0 closed (RST), 28 filtered (no reply)
+
+[32] 172.30.237.254
+    Device    : Apple device
+    Services  : _companion-link._tcp
+    Found by  : mDNS (UDP)
+    TCP open  : none
+    TCP other : 0 closed (RST), 28 filtered (no reply)
+
+[33] 172.30.238.33
+    Device    : Apple device
+    Services  : _companion-link._tcp
+    Found by  : mDNS (UDP)
+    TCP open  : 49152/upnp
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[34] 172.30.238.45
+    Device    : Computer
+    Hostname  : ************-MacBookPro.local
+    Services  : _airplay._tcp _raop._tcp _asquic._udp
+    Found by  : mDNS (UDP)
+    TCP open  : 7000/airplay
+    TCP other : 0 closed (RST), 27 filtered (no reply)
+
+[35] 172.30.238.71
+    Device    : Smart TV
+    Server    : Samsung-Linux/4.1, UPnP/1.0, Samsung_UPnP_SDK/1.0
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[36] 172.30.238.133
+    Device    : Computer
+    Name      : SAMSUNG-PC
+    Product   : Microsoft Corporation Windows Media Player
+    Found by  : SSDP (UDP)
+    TCP open  : 139/netbios 445/smb
+    TCP other : 0 closed (RST), 26 filtered (no reply)
+
+[37] 172.30.238.223
+    Device    : Smart TV
+    Server    : Samsung-Linux/4.1, UPnP/1.0, Samsung_UPnP_SDK/1.0
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[38] 172.30.239.68
+    Device    : Smart TV
+    Name      : Samsung QMC Series
+    Product   : Samsung QM32C
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[39] 172.30.239.109
+    Device    : Smart TV
+    Name      : Samsung QMC Series
+    Product   : Samsung QM32C
+    Found by  : SSDP (UDP)
+    TCP open  : 8080/http-alt
+    TCP other : 27 closed (RST), 0 filtered (no reply)
+
+[40] 172.30.239.172
+    Device    : Unknown
+    Services  : _rdlink._tcp
+    Found by  : mDNS (UDP)
+    TCP open  : 49152/upnp
+    TCP other : 0 closed (RST), 27 filtered (no reply)
+
+[41] 172.30.239.201
+    Device    : Printer
+    Hostname  : HPB4B686AF6FF9.local
+    Services  : _printer._tcp _pdl-datastream._tcp _ipp._tcp _http._tcp _http-alt._tcp _ipps._tcp
+    WSD types : wsdp:Device  wprt:PrintDeviceType  hpd:hpDevice 
+    Found by  : mDNS WS-Discovery (UDP)
+    TCP open  : 515/lpd 80/http 443/https 8080/http-alt 631/ipp 9100/jetdirect
+    TCP other : 22 closed (RST), 0 filtered (no reply)
+
+[42] 172.30.239.211
+    Device    : Computer
+    Hostname  : *************-MacBookPro-2.local
+    Services  : _airplay._tcp _raop._tcp _asquic._udp _companion-link._tcp
+    Found by  : mDNS (UDP)
+    TCP open  : 7000/airplay 5000/nas
+    TCP other : 26 closed (RST), 0 filtered (no reply)
+
+Discovered 42 devices

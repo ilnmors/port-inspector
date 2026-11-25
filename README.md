@@ -84,6 +84,28 @@ Requires Linux and a C11 compiler. No root privileges and no libraries beyond li
   TCP  | 10.89.40.13:23    telnet     SYN -> no reply: filtered (dropped by a firewall)
 ```
 
+## Screenshots
+
+### On a real network
+
+One run on a real Wi-Fi network: 42 devices answered, mostly smart TVs and displays over SSDP and Apple devices and computers over mDNS. The three screenshots are the same run with the terminal scrolled to the top, the middle and the end. The owners' names in host names are pixelated; the whole run, with those names masked, is in [`docs/real-network.txt`](docs/real-network.txt).
+
+![Real network, top](docs/screenshots/real-network-1.png)
+![Real network, middle](docs/screenshots/real-network-2.png)
+![Real network, end](docs/screenshots/real-network-3.png)
+
+The device type comes from every announcement, not only the first: a TV answers SSDP once per service it offers (DIAL receiver, MediaRenderer, vendor TV type), and all of these service types are kept, together with the SERVER header and the mDNS host name. So a Samsung or LG TV is a *Smart TV* rather than a *Media player*, a Chromecast a *Streaming device*, and a Mac that offers AirPlay a *Computer*.
+
+### In the podman lab
+
+The five lab devices, each found over UDP and checked over TCP:
+
+![Port Inspector in the lab](docs/screenshots/lab-scan.png)
+
+`--explain` on the lab, scrolled back to the end of discovery: the WS-Discovery probe is sent twice and the answers come back duplicated (UDP), then one TCP connection per UPnP device reads its description and the port check shows open (SYN-ACK) and filtered (no reply) ports:
+
+![Port Inspector --explain in the lab](docs/screenshots/lab-explain.png)
+
 ## Lab (podman)
 
 `lab/` runs a reproducible demo network: a podman bridge network with five fake devices, built from `lab/responder.c`, which answers SSDP (and serves a UPnP description), mDNS and WS-Discovery and listens on chosen TCP ports.
@@ -117,6 +139,7 @@ Rootless podman needs `pasta` (package `passt`) for container networking.
 | `src/device.c` | device list and device type guess |
 | `src/trace.c` | `--explain` output |
 | `lab/` | fake device and podman demo network |
+| `docs/` | report (`report.md`, self-contained `report.html`), screenshots and the masked output of a real-network run |
 
 ## Use responsibly
 
