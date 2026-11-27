@@ -5,7 +5,7 @@
 Port Inspector answers two questions about the network you are on: **what devices are here**, and **which TCP services does each one expose**. It finds devices the way they announce themselves (UDP multicast), identifies them, then checks their well-known TCP ports.
 
 ```
-$ port-inspector
+$ ./port-inspector
 Network: 10.89.40.0/24 via eth0 (this host 10.89.40.14)
 
 SSDP        : 2 device(s) answered
@@ -47,6 +47,8 @@ Only devices that announced themselves are scanned; Port Inspector does not swee
 
 ## Build and run
 
+### Build from source (recommended)
+
 ```sh
 make
 ./port-inspector              # scan the network of the default route
@@ -55,14 +57,28 @@ make
 ./port-inspector -i wlan0 -d 3000 -t 1000
 ```
 
+Requires Linux and a C11 compiler (`gcc` or `clang`). No root privileges and no libraries beyond libc.
+
+### Prebuilt Linux binaries
+
+Prebuilt Linux binaries for `x86_64` and `ARM64` (`aarch64`, built on Debian 13 against glibc) are attached to **GitHub Releases** (and included under `bin/` in release archives):
+
+```sh
+chmod +x port-inspector-linux-x86_64
+./port-inspector-linux-x86_64            # Linux x86_64
+./port-inspector-linux-arm64             # Linux ARM64 (aarch64)
+./port-inspector-linux-x86_64 --explain  # narrate every datagram and connection
+```
+
+### Options
+
 | Option | Meaning |
 | --- | --- |
 | `-i, --interface IF` | interface to use (default: the one holding the default route) |
 | `-d, --discovery MS` | how long to collect UDP replies per protocol (default 2000) |
 | `-t, --timeout MS` | TCP connect and HTTP timeout per device (default 800) |
 | `-e, --explain` | explain mode; repeat for closed ports |
-
-Requires Linux and a C11 compiler. No root privileges and no libraries beyond libc.
+| `-h, --help` | print usage and exit |
 
 ### `--explain`
 
@@ -139,7 +155,8 @@ Rootless podman needs `pasta` (package `passt`) for container networking.
 | `src/device.c` | device list and device type guess |
 | `src/trace.c` | `--explain` output |
 | `lab/` | fake device and podman demo network |
-| `docs/` | report (`report.md`, self-contained `report.html`), screenshots and the masked output of a real-network run |
+| `docs/` | design plan (`plan.md`), report ([`report.md`](docs/report.md), self-contained `report.html`), screenshots and the masked output of a real-network run |
+| Releases (`bin/` in archives) | prebuilt Linux binaries (`port-inspector-linux-x86_64`, `port-inspector-linux-arm64`) and `report.pdf` |
 
 ## Use responsibly
 

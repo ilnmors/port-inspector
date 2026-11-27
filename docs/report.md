@@ -65,6 +65,7 @@ The program is written in C11 with only the C library: about 1,560 lines includi
 | `src/device.c` | device list and device type |
 | `src/trace.c` | `--explain` output |
 | `lab/` | fake device (`responder.c`) and a podman demo network |
+| Releases (`bin/` in archives) | prebuilt Linux binaries (`port-inspector-linux-x86_64`, `port-inspector-linux-arm64`) |
 
 The device type is decided from every announcement, not only the first. A TV answers SSDP once per service it offers (DIAL receiver, MediaRenderer, a vendor TV type), and all of these types are kept, together with the `SERVER` header and the mDNS host name. Specific hints are checked before general ones. TVs, Chromecasts and Windows PCs all announce a UPnP MediaRenderer, and Macs announce AirPlay. So the TV, streaming device and computer hints come first, and these devices are not all reported as "Media player".
 
@@ -98,7 +99,7 @@ The program was also run on a real Wi-Fi network (a /21 private network). The th
 | --- | --- |
 | Devices that answered | 42 (SSDP 25, mDNS 24, WS-Discovery 1; some answered more than one) |
 | Device types | Smart TV 22, Apple device 9, Computer 4, Streaming device 2, Smart home device 1, Printer 1, Unknown 3 |
-| Most common open port | 8080/http-alt on 18 devices (Samsung TVs and displays) |
+| Most common open port | 8080/http-alt on 18 devices (17 Samsung TVs/displays and 1 printer) |
 | Other open ports | 7000/airplay 7, 49152/upnp 7, 8008/chromecast and 8443/https-alt 2 each; the printer exposes 80, 443, 515, 631, 8080 and 9100 |
 | Firewalled hosts | six devices (three computers, two Apple devices and one Unknown) sent no RST at all: every port without a service was filtered (26 to 28 of 28), the sign of a host firewall that drops SYNs instead of refusing them |
 
@@ -117,6 +118,17 @@ An agentic AI coding assistant was the development partner. It took part in the 
 
 ## 10. Build and run
 
+Prebuilt Linux binaries (built on Debian 13 against glibc, no extra libraries) are attached to **GitHub Releases** (and included under `bin/` in release archives):
+
+```
+chmod +x port-inspector-linux-x86_64
+./port-inspector-linux-x86_64            # Linux x86_64
+./port-inspector-linux-arm64             # Linux ARM64 (aarch64)
+./port-inspector-linux-x86_64 --explain  # narrate every datagram and connection
+```
+
+To build from source or run the reproducible podman lab:
+
 ```
 make
 ./port-inspector              # scan the network of the default route
@@ -127,4 +139,4 @@ lab/run.sh                    # build the lab, start the devices, scan with --ex
 lab/run.sh down               # remove the lab
 ```
 
-Requires Linux and a C11 compiler; the lab requires rootless podman with `pasta` (package `passt`).
+Building from source requires Linux and a C11 compiler; the lab requires rootless podman with `pasta` (package `passt`).
